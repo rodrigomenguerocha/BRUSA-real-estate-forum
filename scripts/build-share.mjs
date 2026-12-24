@@ -1,4 +1,4 @@
-// Gera as artes de divulgação a partir da capa do index.html.
+// Gera as artes de divulgação a partir da capa do 2026.html.
 //
 // Saem três composições: a prévia do link (WhatsApp, LinkedIn), a capa do
 // evento no Luma e o backdrop 16:9 do telão. Logos, textos e parceiros vêm da
@@ -198,14 +198,14 @@ try {
     const f = FORMATS[name];
     for (const out of f.outputs) {
       await send('Emulation.setDeviceMetricsOverride', { ...f.viewport, deviceScaleFactor: out.scale, mobile: false });
-      await send('Page.navigate', { url: pathToFileURL(path.join(ROOT, 'index.html')).href });
+      await send('Page.navigate', { url: pathToFileURL(path.join(ROOT, '2026.html')).href });
 
       let loaded = false;
       for (let i = 0; i < 100 && !loaded; i++) {
         await sleep(200);
         loaded = await evaluate('document.readyState === "complete"');
       }
-      if (!loaded) throw new Error(`${name}: o index.html não terminou de carregar.`);
+      if (!loaded) throw new Error(`${name}: o 2026.html não terminou de carregar.`);
 
       const css = `:root { --share-bg: url('${f.bg}'); }\n${COMMON}\n${f.css}`;
       const ok = await evaluate(`(async () => {

@@ -21,14 +21,27 @@ Push na `main`. O deploy é automático.
 
 | Arquivo | O que é |
 |---|---|
-| `index.html` | Site público |
+| `index.html` | Site institucional: o fórum, quatro frentes, eventos e bolsas |
+| `2026.html` | Página da edição de 2026 (era o `index.html`) |
 | `full.html` | Versão com o carrossel de speakers e os speakers de cada painel |
 | `partnerships.html` | Deck de patrocínio |
 | `first-edition.html` | Deck da primeira edição |
 
 ## Onde mexer
 
-**Programação.** No `index.html` e no `full.html`, dentro de
+**Site institucional.** Tudo no `index.html`: texto, CSS e script. A fonte vai
+embutida no `@font-face`; fotos e fundos ficam em `img/site/`. O branco é sempre o
+Brasil e o roxo é sempre os Estados Unidos. As cidades em 3D usam o three.js (cdnjs)
+e os prédios de `img/site/cities.json`: região do Copan e do Empire State, extraídos do
+OpenStreetMap, com a atribuição no rodapé. Formato de cada prédio:
+`[altura, base, x1, y1, x2, y2, …]`, em metros a partir do Copan e do Empire State. Sem 3D, a página mostra as imagens paradas. A página busca esse
+arquivo, então para ver localmente é preciso um servidor (`python3 -m http.server`). O idioma segue o navegador, e
+`?lang=pt` ou `?lang=en` no link força um deles. A imagem da prévia do link é
+`img/og-forum-1200x630.jpg`.
+
+As seções abaixo tratam da edição de 2026.
+
+**Programação.** No `2026.html` e no `full.html`, dentro de
 `<div class="schedule-list">`. Cada bloco é um `.schedule-item` com etiqueta,
 horário, título em EN e PT e, quando é painel, descrição. Os dois arquivos
 precisam ser editados juntos.
@@ -61,22 +74,22 @@ vai para o git (está no `.gitignore`); gere localmente antes de enviar.
 Os trechos ainda a confirmar ficam em `<mark class="tbc">`, com fundo amarelo;
 resolva todos antes de enviar. Com `--preview`, também salva um PNG
 por página em `pdf/preview/` para conferir o layout. A fonte e os logos dos
-co-organizadores vêm do `index.html`.
+co-organizadores vêm do `2026.html`.
 
 O conteúdo dos PDFs não acompanha o site sozinho: programação, speakers e números
 estão escritos nos templates. Mudou no site, mude no template e gere de novo.
-O botão "Download the Brochure" na capa do `index.html` e do `full.html` baixa
+O botão "Download the Brochure" na capa do `2026.html` e do `full.html` baixa
 `pdf/BRUSA-Real-Estate-Forum-2026.pdf`, então commite o PDF novo junto.
 
-**Prévia do link (WhatsApp, LinkedIn etc.).** Tags `og:*` no `<head>` do
-`index.html`. A imagem é `img/og-share-1200x630.jpg`. Para trocar, substitua o arquivo
+**Prévia do link da edição de 2026 (WhatsApp, LinkedIn etc.).** Tags `og:*` no `<head>` do
+`2026.html`. A imagem é `img/og-share-1200x630.jpg`. Para trocar, substitua o arquivo
 mantendo JPEG abaixo de 300 KB, senão o WhatsApp não mostra. Se mudar as
 dimensões, atualize `og:image:width` e `og:image:height`. O WhatsApp guarda a
 prévia em cache, então um link já enviado pode continuar mostrando a versão antiga.
 Ao trocar a imagem, suba o `?v=` no fim da URL nas três tags para forçar os
 apps a buscar a versão nova.
 
-**Artes de divulgação.** `npm run share` gera, a partir da capa do `index.html`,
+**Artes de divulgação.** `npm run share` gera, a partir da capa do `2026.html`,
 a prévia do link (`img/og-share-1200x630.jpg`, mais a versão em alta
 `artes/og-2400x1260.png`), a capa do evento no Luma
 (`artes/luma-1080x1080.jpg` e `artes/luma-2160x2160.png`) e o backdrop do telão
