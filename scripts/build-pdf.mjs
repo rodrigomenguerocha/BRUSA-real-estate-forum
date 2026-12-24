@@ -1,6 +1,6 @@
 // Gera os PDFs do fórum a partir dos templates em pdf/.
 //
-// A fonte NYU Perstare e os logos dos co-organizadores vêm do index.html,
+// A fonte NYU Perstare e os logos dos co-organizadores vêm do 2026.html,
 // para os templates não guardarem uma segunda cópia deles. O PDF sai pelo
 // Chrome instalado na máquina (headless, via DevTools Protocol).
 //
@@ -59,11 +59,11 @@ const CHROME = process.env.CHROME_PATH || {
   win32: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
 }[process.platform];
 
-const site = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+const site = await readFile(path.join(ROOT, '2026.html'), 'utf8');
 const fonts = site.match(/@font-face\s*{[\s\S]*?}/g);
 const coLogos = [...site.matchAll(/class="cover-co-logo-link">(<svg[\s\S]*?<\/svg>)<\/a>/g)].map(m => m[1]);
 if (!fonts || coLogos.length < 2) {
-  throw new Error('Não achei a fonte ou os logos dos co-organizadores no index.html.');
+  throw new Error('Não achei a fonte ou os logos dos co-organizadores no 2026.html.');
 }
 
 const tmp = await mkdtemp(path.join(os.tmpdir(), 'forum-pdf-'));
